@@ -182,6 +182,8 @@
 
 // console.log(Sort([67,4,54,5,34,32,54,6,78,56,23]))
 
+
+
 // bst
 
 // class Node {
@@ -226,16 +228,184 @@
 
 //         }
 //     }
+//     search(val) {
+//         let current = this.root
+//         while (current ) {
+//             if (current.data == val) {
+//                 return true
+//             }
+//             if (current.data > val) {
+//                 current = current.left
+//             } else if (current.data < val) {
+//                 current = current.right
+//             }
+//         }
+//         return false
+//     }
+//     insert(value, current = this.root) {
+//         let node = new Node(value)
+//         if (!this.root) {
+//             this.root = node
+//             return
+//         }
+//         if (current.data > value) {
+//             if (!current.left) {
+//                 current.left = node
+//             } else {
+//                 this.insert(value, current.left)
+//             }
+//         } else {
+//             if (!current.right) {
+//                 current.right = node
+//             } else {
+//                 this.insert(value, current.right)
+//             }
+//         }
+//     }
+//     inorder(current = this.root) {
+//         if (!current) return
+//         this.inorder(current.left)
+//         this.inorder(current.right)
+//         console.log(current.data)
+//     }
+//     bfs() {
+//         let queue = [this.root]
+//         while (queue.length) {
+//             let node = queue.shift()
+//             console.log(node.data)
+//             if (node.left) {
+//                 queue.push(node.left)
+//             }
+//             if (node.right) {
+//                 queue.push(node.right)
+//             }
+//         }
+//     }
+//     del(val) {
+//         return this.root = this.remove(val,this.root)
+//     }
+//     remove(val, current) {
+//         console.log('hey')
+//         if (val > current.data) {
+//            current.right = this.remove(val,current.right)
+//         } else if (val < current.data) {
+//             current.left = this.remove(val,current.left)
+//         } else {
+//             if (!current.left && !current.right) {
+//                 return null
+//             }
+//             if (!current.left) return current.right
+//             if (!current.right) return current.left
+//             let min = this.min(current.right)
+//             current.data = min.data
+//             current.right = this.remove(min.data,current.right)
+//         }
+//         return current
+//     }
 
+//     min(current = this.root){
+//         while(current.left){
+//             current = current.left
+//         }
+//         return current
+//     }
+//     hightTree(current = this.root) {
+//         if (!current) return -1
+//         return 1+ Math.max(this.hightTree(current.left),(this.hightTree(current.right)))
+//     }
+//     isvalid() {
+//         let prev = -Infinity
+//         function isValid(node) {
+//             if (!node) return true
+//             if (!isValid(node.left)) return false
+//             if (prev >= node.data) return true
+//             return isValid(node.right)
+//         }
+//         return isValid(this.root)
+//     }
 // }
 // const bst = new BST();
+// console.log(1)
+// bst.insert(20)
+// console.log(2)
+// bst.insertIterative(108);
+// console.log(3)
+// bst.insertIterative(105); 
+// console.log(4)
+// bst.insertIterative(123);
+// bst.insertIterative(102);
+// bst.insertIterative(122);
+// bst.insertIterative(128);
+// bst.insertIterative(90);
+// bst.insertIterative(104);
+// bst.insertIterative(125);
+// bst.insertIterative(132);
+// bst.insertIterative(80);
+// bst.insertIterative(80);
+// bst.insertIterative(95);
+// bst.del(80)
+// bst.right = 1
+// // bst.del(80)
 
-// bst.insert(50);
-// bst.insert(30);
-// bst.insert(70);
-// bst.insert(20);
-// bst.insert(40);
-// bst.insert(60);
-// bst.insert(80);
+// // console.log(bst.min())
+// console.log(bst.hightTree())
+// bst.insert(609)
+// // bst.bfs()
+// console.log(bst.search(500))
+//     bst.inorder();
+// console.log(bst.isvalid())
 
-// console.log(bst.root);
+
+// trie
+
+// class Node{
+//     constructor() {
+//         this.child = {}
+//         this.isEnd = false
+//     }
+// }
+// class Trie{
+//     constructor() {
+//         this.root = new Node()
+//     }
+//     insert(value) {
+//         let current = this.root
+//         for (let val of value) {
+//             if (!current.child[val]) {
+//                 current.child[val] = new Node()
+//             }
+//             current = current.child[val]
+//         }
+//         current.isEnd = true
+//     }
+//     autocmpletion(pref) {
+//         let result = []
+//         let current = this.root
+//         for (let val of pref) {
+//             if(!current.child[val]) return []
+//         }
+//         function dfs(node,pref) {
+//             if (node.isEnd) {
+//                 result.push(pref)
+//             }
+//             for (let key in node.child) {
+//                 dfs(node.child[key],pref + key)
+//             }
+//         }
+//         dfs(current, pref)
+//         return result
+//     }
+// }
+// let trie = new Trie()
+// trie.insert('arun')
+// trie.insert('aryan')
+// trie.insert('aran')
+// trie.insert('afeeda')
+// trie.insert('arjun')
+// trie.insert('aflah')
+// trie.insert('amritha')
+// trie.insert('ismail')
+// trie.insert('afmun')
+// trie.insert('aksh')
+// trie.insert('akshay')
+// console.log(trie.autocmpletion(''))
