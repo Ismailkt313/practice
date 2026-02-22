@@ -410,3 +410,233 @@
 // trie.insert('akshay')
 // console.log(trie.autocmpletion(''))
 
+// let arr ='malayalam'
+// function isPalidrome(arr, left=0, right=arr.length-1) {
+//     if (left >= right) return true
+//     if (arr[left] != arr[right]) return false
+//     return isPalidrome(arr,left+=1,right-=1)
+// }
+// console.log(isPalidrome(arr))
+
+// let str = 'arun'
+// function reverse(str,i=str.length-1) {
+//     if (i < 0 ) return ''
+//     return str[i] + reverse(str,i-1)
+// }
+// console.log(reverse(str))
+
+// let stack = [1, 2, 3, 45, 6, 7, 8]
+// function midd(stack) {
+//     let stack2 = []
+//     let mid = Math.floor(stack.length - 1 / 2)
+//     let i = stack.length
+//     while (stack.length > 1) {
+//         let val = stack.pop()
+//         if (i != mid) {
+//             stack.push(val)
+//         }
+//         i--
+//     }
+//     console.log(stack.length)
+// }
+// console.log(midd(stack)) useEffect(() => {
+//         fetch('https://jsonplaceholder.typicode.com/posts')
+//             .then((res) => res.json())
+//             .then((data) => setData(data))
+//     }, [])
+//     return (
+//         <div>
+//             huy
+//             <ul>
+//                 {
+//                     data.map((item, id) => <li key={id}>{item.body}</li>)
+//                 }
+//             </ul>
+//         </div>
+//     )
+// }
+
+// export default AppuseEffect(() => {
+//         fetch('https://jsonplaceholder.typicode.com/posts')
+//             .then((res) => res.json())
+//             .then((data) => setData(data))
+//     }, [])
+//     return (
+//         <div>
+//             huy
+//             <ul>
+//                 {
+//                     data.map((item, id) => <li key={id}>{item.body}</li>)
+//                 }
+//             </ul>
+//         </div>
+//     )
+// }
+
+// export default App
+
+// ult AppuseEffect(() => {
+//         fetch('https://jsonplaceholder.typicode.com/posts')
+//             .then((res) => res.json())
+//             .then((data) => setData(data))
+//     }, [])
+//     return (
+//         <div>
+//             huy
+//             <ul>
+//                 {
+//                     data.map((item, id) => <li key={id}>{item.body}</li>)
+//                 }
+//             </ul>
+//         </div>
+//     )
+// }
+
+// export default App
+
+// function string(str) {
+//     let splt = str.split('')
+//     return sort(splt).join('')
+// }
+// function sort(val) {
+//     if (val.length <= 1) return val
+//     let midd = Math.floor(val.length / 2)
+//     let left = sort(val.slice(0, midd))
+//     let right = sort(val.slice(midd))
+//     return merge(left,right)
+// }
+// function merge(left, right) {
+//     let result = []
+//     let i = 0
+//     let j = 0
+//     while (i < left.length && j < right.length) {
+//         if (left[i] > right[j]) {
+//             result.push(right[j])
+//             j++
+//         } else {
+//             result.push(left[i])
+//             i++
+//         }
+//     }
+//     while (i < left.length) {
+//         result.push(left[i])
+//         i++
+//     }
+//     while (j < right.length) {
+//         result.push(right[j])
+//         j++
+//     }
+//     return result
+// }
+// console.log(string('afeeda'))
+
+
+
+    // let arr = [
+    //     { title: "Inception", year: 2010, genre: "Sci-Fi", ratings: [9, 8.5, 9.2] },
+    //     { title: "Interstellar", year: 2014, genre: "Sci-Fi", ratings: [9.5, 9.1] },
+    //     { title: "The Dark Knight", year: 2008, genre: "Action", ratings: [9.8, 9.6, 9.7] },
+    //     { title: "Parasite", year: 2019, genre: "Thriller", ratings: [8.9, 9.0] },
+    //     { title: "La La Land", year: 2016, genre: "Drama", ratings: [8.2, 8.5, 8.7] }
+    // ]
+
+    // for (let val of arr) {
+    //     val.ratings = val.ratings.reduce((acc,curr)=>acc+curr) / val.ratings.length
+    // }
+// console.log(arr)
+    
+// const express = require('express')
+// const fs =require('fs')
+// const app = express()
+// app.get('/home/:id/:ed1', (req, res) => {
+//     let val1 = req.params.id
+//     let val2 = req.params.ed1
+//     sum = Number(val1)+Number(val2)
+//     fs.writeFile('abc.text', val1, () => {
+//         console.log('hey')
+//     })
+//     res.send(sum)
+
+// })
+// app.listen(3000, () => {
+//     console.log('reached')
+// })
+
+
+// class graph {
+//     constructor() {
+//         this.adjList = {}
+//     }
+//     insert(val) {
+//         if (!this.adjList[val]) {
+//             this.adjList[val] = new Set()
+//         }
+//     }
+//     addEdges(val1, val2) {
+//         this.adjList[val1].add(val2)
+//     }
+//     dfs(start, seen = new Set(),result = []) {
+//         let node = start
+//         if (!seen.has(node)) {
+//             console.log(node)
+//             seen.add(node)
+//             for (let val of this.adjList[node]) {
+//                 this.dfs(val,seen,result)
+//             }
+//         }
+
+//     }
+//     print() {
+//         for (let val in this.adjList) {
+//             console.log(`${val} -> ${[...this.adjList[val]]}`)
+//         }
+//     }
+// }
+// let grp = new graph()
+// grp.insert(50)
+// grp.insert(70)
+// grp.insert(40)
+// grp.insert(90)
+// grp.insert(110)
+// grp.addEdges(50, 70)
+// grp.addEdges(50, 40)
+// grp.addEdges(40, 70)
+// grp.addEdges(40, 90)
+// grp.addEdges(70, 40)
+// grp.addEdges(50, 110)
+// grp.dfs(40)
+// grp.print()
+
+//              map
+
+// function map(arr, callback) {
+    //     let result = []
+    //     for (let i = 0; i < arr.length; i++){
+//         let val = callback(arr[i], i)
+//         result.push(val)
+//     }
+//     return result
+// }
+// function callback(val) {
+//     return val * 2
+// }
+// console.log(map(arr,callback))
+
+
+// let arr = [12, 3, 3, 4, 5, 566, 65, 54, 75]
+
+// function filter(arr, callback) {
+//     let res = []
+//     for (let i = 0; i < arr.length; i++){
+//         let ans = callback(arr[i], i)
+        
+//         if (ans) {
+//             res.push(arr[i])
+//         }
+//     }
+//     return res
+// }
+// function callback(val, i) {
+//     return val % 2 ==0
+// }
+// console.log(filter(arr,callback))
